@@ -1,0 +1,67 @@
+/* the design's cursor, shown on top of the system one */
+#cur,
+#curdot {
+  position: fixed;
+  left: 0;
+  top: 0;
+  border-radius: 50%;
+  pointer-events: none;
+  opacity: 0;
+}
+#cur {
+  width: 40px;
+  height: 40px;
+  margin: -20px 0 0 -20px;
+  border: 1.5px solid var(--g);
+  z-index: 95;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition:
+    width 0.35s,
+    height 0.35s,
+    margin 0.35s,
+    background 0.35s,
+    border-color 0.35s;
+}
+#cur span {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--g);
+  opacity: 0;
+  transition: opacity 0.25s;
+  letter-spacing: 0.06em;
+}
+#cur.big {
+  width: 84px;
+  height: 84px;
+  margin: -42px 0 0 -42px;
+  background: var(--y);
+  border-color: var(--y);
+}
+#cur.big span {
+  opacity: 1;
+}
+#cur.lnk {
+  width: 64px;
+  height: 64px;
+  margin: -32px 0 0 -32px;
+  background: rgb(237 172 38 / 18%);
+  border-color: var(--y);
+}
+#cur.dark {
+  border-color: var(--y);
+}
+#curdot {
+  width: 6px;
+  height: 6px;
+  margin: -3px 0 0 -3px;
+  background: var(--y);
+  z-index: 96;
+}
+@media (hover: none), (pointer: coarse), (prefers-reduced-motion: reduce) {
+  #cur,
+  #curdot {
+    display: none;
+  }
+}

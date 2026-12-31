@@ -1,0 +1,83 @@
+/* first step of the signup, copied from the design stylesheet */
+.rg-accts {
+  display: grid;
+  gap: 12px;
+  margin-top: 26px;
+}
+.rg-acct {
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+  padding: 22px;
+  border: 1.5px solid #e4dfc9;
+  border-radius: 22px;
+  background: #fff;
+  cursor: pointer;
+  transition: 0.2s;
+}
+.rg-acct:has(input:checked) {
+  border-color: #0b5224;
+  box-shadow: 0 18px 36px -24px rgba(11, 82, 36, 0.6);
+  background: #fbfdf9;
+}
+.rg-ai {
+  width: 46px;
+  height: 46px;
+  border-radius: 14px;
+  background: #e7f0e2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+}
+.rg-at {
+  flex: 1;
+}
+.rg-at b {
+  display: block;
+  font-size: 19px;
+  color: #0b5224;
+  font-weight: 600;
+}
+.rg-at span {
+  display: block;
+  font-size: 14.5px;
+  color: #5b6b5d;
+  margin-top: 5px;
+  line-height: 1.5;
+}
+.rg-dot {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 2px solid #c9d6c3;
+  flex: none;
+  margin-top: 2px;
+}
+.rg-acct:has(input:checked) .rg-dot {
+  border: 7px solid #0b5224;
+}
+.rg-inv {
+  display: flex;
+  gap: 12px;
+  margin-top: 22px;
+  padding: 16px 18px;
+  border-radius: 16px;
+  background: #fbf0d3;
+  color: #5b4a12;
+  font-size: 14px;
+  line-height: 1.5;
+}
+.rg-inv svg {
+  flex: none;
+  margin-top: 2px;
+}
+.rg-inv b {
+  color: #0b5224;
+}
+.rg-inv p {
+  margin: 0;
+}
+.rg-acct:has(input:focus-visible) {
+  outline: 2px solid #edac26;
+}

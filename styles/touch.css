@@ -1,0 +1,57 @@
+/* phones and touch screens */
+@media (hover: none), (max-width: 700px) {
+  /* iPhones zoom the page when a field is under 16px */
+  input:not([type="checkbox"], [type="radio"], [type="range"]),
+  select,
+  textarea {
+    font-size: 16px !important;
+  }
+
+  /* a finger sized touch area around small controls, without moving anything */
+  a.border-yellow,
+  .ft-vid,
+  .aip-bill button,
+  header a[aria-label="Cavaliers OS home"],
+  footer form button,
+  footer a.transition:not(.block) {
+    position: relative;
+  }
+
+  a.border-yellow::before,
+  .ft-vid::before,
+  .aip-bill button::before,
+  header a[aria-label="Cavaliers OS home"]::before,
+  footer form button::before,
+  footer a.transition:not(.block)::before {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 0;
+    width: 100%;
+    height: 44px;
+    translate: 0 -50%;
+  }
+
+  /* anchor links stop below the header */
+  html {
+    scroll-padding-top: 90px;
+  }
+
+  .jb-heart {
+    width: 44px;
+    height: 44px;
+  }
+}
+
+/* phones skip drawing the sections that are far off screen; the height is remembered once seen.
+   Sections with a glow or ring that spills past their edge are left alone, or it would be cut */
+@media (max-width: 700px) and (pointer: coarse) {
+  main
+    section:nth-of-type(n + 3):not(
+      section section,
+      :has(.fx-orb, .pointer-events-none.rounded-full)
+    ) {
+    content-visibility: auto;
+    contain-intrinsic-size: auto 900px;
+  }
+}

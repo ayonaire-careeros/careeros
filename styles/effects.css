@@ -1,0 +1,916 @@
+/* Effect styles that need pseudo-elements or keyframes, so plain utilities cannot express them */
+
+/* page loader */
+.fx-loader {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--g);
+  color: var(--c);
+}
+.fx-loader-logo {
+  animation: fx-spin 2.4s cubic-bezier(0.7, 0, 0.3, 1) infinite;
+}
+.fx-loader-word {
+  display: inline-block;
+  animation: fx-up 0.9s var(--ease) both;
+}
+@keyframes fx-spin {
+  0% {
+    transform: rotate(0);
+  }
+  60%,
+  100% {
+    transform: rotate(360deg);
+  }
+}
+@keyframes fx-up {
+  from {
+    transform: translateY(110%);
+  }
+}
+
+/* back to top */
+.fx-totop {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 70;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 54px;
+  height: 54px;
+  border-radius: 27px;
+  background: var(--g);
+  box-shadow: 0 16px 30px -12px rgba(11, 82, 36, 0.6);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(20px) rotate(-90deg);
+  transition:
+    opacity 0.4s,
+    transform 0.4s var(--ease),
+    visibility 0.4s;
+}
+.fx-totop.is-on {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+}
+
+/* marquee */
+.fx-marquee-row {
+  display: flex;
+  width: max-content;
+  gap: 56px;
+  animation: fx-marq linear infinite;
+}
+@keyframes fx-marq {
+  to {
+    transform: translateX(calc(-50% - 28px));
+  }
+}
+
+/* button: colour sweep from the left and rotating arrow circle */
+.btn {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 54px;
+  max-width: 100%;
+  padding: 6px 7px 6px 24px;
+  line-height: 1.25;
+  text-align: left;
+  border-radius: 27px;
+  font-size: 16px;
+  font-weight: 600;
+  transition:
+    transform 0.35s var(--ease),
+    translate 0.35s var(--ease),
+    box-shadow 0.35s;
+}
+.btn::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  transition: transform 0.5s var(--ease);
+}
+.btn:hover::before,
+.btn:focus-visible::before {
+  transform: scaleX(1);
+}
+.btn .btn-i {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 20px;
+  transition: transform 0.45s var(--ease);
+}
+.btn:hover .btn-i,
+.btn:focus-visible .btn-i {
+  transform: rotate(45deg);
+}
+.btn-sm {
+  min-height: 46px;
+  padding: 4px 5px 4px 18px;
+  gap: 10px;
+  font-size: 15px;
+}
+.btn-sm .btn-i {
+  width: 36px;
+  height: 36px;
+}
+.btn-green {
+  background: var(--g);
+  color: #fff;
+}
+.btn-green::before {
+  background: var(--g2);
+}
+.btn-green .btn-i {
+  background: #fff;
+}
+.btn-yellow {
+  background: var(--y);
+  color: var(--g);
+}
+.btn-yellow::before {
+  background: #f4bf47;
+}
+.btn-yellow .btn-i {
+  background: var(--g);
+}
+.btn-outline {
+  border: 1.5px solid var(--g);
+  background: transparent;
+  color: var(--g);
+}
+.btn-outline::before {
+  background: var(--c);
+}
+.btn-outline .btn-i {
+  background: var(--g);
+}
+.btn-white {
+  background: #fff;
+  color: var(--g);
+}
+.btn-white::before {
+  background: var(--c);
+}
+.btn-white .btn-i {
+  background: var(--g);
+}
+.btn-ghost {
+  border: 1.5px solid rgba(248, 245, 233, 0.35);
+  color: var(--c);
+}
+.btn-ghost::before {
+  background: rgba(255, 255, 255, 0.08);
+}
+.btn-ghost .btn-i {
+  background: var(--y);
+}
+
+/* Home has its own button hover: a soft circle grows from the pointer, no colour sweep */
+body:has([data-page="home"]) .btn::before {
+  inset: auto;
+  left: var(--bx, 50%);
+  top: var(--by, 50%);
+  z-index: 0;
+  width: 0;
+  height: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.18);
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+  transition:
+    width 0.5s,
+    height 0.5s;
+}
+body:has([data-page="home"]) .btn:hover::before,
+body:has([data-page="home"]) .btn:focus-visible::before {
+  width: 420px;
+  height: 420px;
+}
+body:has([data-page="home"]) .btn .btn-i {
+  transition: transform 0.5s var(--ease);
+}
+body:has([data-page="home"]) .btn:hover .btn-i,
+body:has([data-page="home"]) .btn:focus-visible .btn-i {
+  transform: rotate(45deg) scale(1.08);
+}
+
+/* two Home buttons swap colours on hover and lift a little */
+body:has([data-page="home"]) .btn.btn-swap {
+  transition:
+    transform 0.25s,
+    box-shadow 0.25s,
+    background-color 0.25s,
+    color 0.25s;
+}
+body:has([data-page="home"]) .btn.btn-swap::before {
+  display: none;
+}
+.btn.btn-swap:hover {
+  transform: translateY(-2px);
+}
+.btn-green.btn-swap:hover {
+  background: var(--y);
+  color: #0b2a14;
+  box-shadow: 0 16px 30px -16px rgba(237, 172, 38, 0.9);
+}
+.btn-yellow.btn-swap:hover {
+  background: var(--g);
+  color: #fff;
+  box-shadow: 0 16px 30px -16px rgba(11, 82, 36, 0.8);
+}
+
+/* the Home form has its own field shape */
+.home-fields :is(input:not([type="checkbox"]), textarea, select, button[role="combobox"]) {
+  border-radius: 16px;
+  border-width: 1px;
+  font-size: 15px;
+  color: var(--g);
+}
+
+/* the yellow band above the footer turns its buttons the other way round */
+.footer-cta .btn-yellow {
+  background: var(--g);
+  color: var(--c);
+}
+.footer-cta .btn-yellow::before {
+  background: #13662e;
+}
+.footer-cta .btn-yellow .btn-i {
+  background: rgba(248, 245, 233, 0.16);
+}
+.footer-cta .btn-ghost {
+  border-color: var(--g);
+  color: var(--g);
+}
+.footer-cta .btn-ghost::before {
+  background: rgba(11, 82, 36, 0.08);
+}
+.footer-cta .btn-ghost .btn-i {
+  background: #fff;
+}
+.footer-cta .btn-ghost .btn-i svg {
+  color: #0a0a0a;
+}
+
+/* plan options: hovering the card lights its button */
+.group:hover .btn.btn-option,
+.btn.btn-option:focus-visible {
+  border-color: var(--y);
+  background: var(--y);
+  color: var(--g);
+}
+.group:hover .btn.btn-option .btn-i {
+  background: var(--g);
+}
+
+.btn.btn-option {
+  font-size: 14.5px;
+}
+
+/* card: spotlight glow that follows the pointer (set by useSpotlight) */
+.fx-card {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  transition:
+    transform 0.5s var(--ease),
+    border-color 0.3s;
+}
+.fx-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: radial-gradient(
+    420px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(237, 172, 38, 0.13),
+    transparent 45%
+  );
+  opacity: 0;
+  transition: opacity 0.4s;
+}
+.fx-card:hover::before {
+  opacity: 1;
+}
+.fx-card:hover {
+  border-color: #b9c7b2;
+}
+
+/* heading word mask (see <Heading>) */
+.w {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: top;
+  padding-bottom: 0.12em;
+  margin-bottom: -0.12em;
+}
+.w > i {
+  display: inline-block;
+  font-style: normal;
+}
+
+/* accordion height slides through grid rows */
+.acc-panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.5s var(--ease);
+}
+.acc-panel[data-state="open"] {
+  grid-template-rows: 1fr;
+}
+.acc-panel > div {
+  overflow: hidden;
+}
+.acc-pm {
+  transition:
+    background 0.3s,
+    transform 0.5s var(--ease);
+}
+.acc-pm::before,
+.acc-pm::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 12px;
+  height: 2px;
+  margin: -1px 0 0 -6px;
+  background: var(--g);
+  transition:
+    transform 0.4s var(--ease),
+    background 0.3s;
+}
+.acc-pm::after {
+  transform: rotate(90deg);
+}
+[data-state="open"] > .acc-pm,
+[data-state="open"] .acc-pm {
+  background: var(--g);
+  transform: rotate(180deg);
+}
+[data-state="open"] .acc-pm::before,
+[data-state="open"] .acc-pm::after {
+  background: var(--y);
+}
+[data-state="open"] .acc-pm::after {
+  transform: rotate(0);
+}
+
+/* nav */
+.nav-link::after {
+  content: "";
+  position: absolute;
+  bottom: 20px;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: var(--y);
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  transition: transform 0.35s var(--ease);
+}
+.nav-link:hover::after,
+.nav-link[aria-expanded="true"]::after,
+.nav-link[aria-current="page"]::after {
+  transform: scaleX(1);
+}
+.mega-in > * {
+  animation: fadeup 0.55s var(--ease) backwards;
+}
+.mega-in > *:nth-child(2) {
+  animation-delay: 0.04s;
+}
+.mega-in > *:nth-child(3) {
+  animation-delay: 0.08s;
+}
+.mega-in > *:nth-child(4) {
+  animation-delay: 0.12s;
+}
+.mega-in > *:nth-child(5) {
+  animation-delay: 0.16s;
+}
+.mega-in > *:nth-child(6) {
+  animation-delay: 0.2s;
+}
+
+/* content that changes with a tab, filter or step (values from the design) */
+@keyframes fadeup {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+}
+@keyframes wkin {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.tpanel-in {
+  animation: fadeup 0.6s var(--ease);
+}
+.svd-in {
+  animation: fadeup 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.aud-in {
+  animation: fadeup 0.7s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.tcards-in > * {
+  animation: fadeup 0.5s var(--ease) both;
+}
+.wkin-35 {
+  animation: wkin 0.35s ease;
+}
+.wkin-40 {
+  animation: wkin 0.4s ease;
+}
+
+/* segmented choice above a form (design .seg) */
+.seg {
+  display: flex;
+  gap: 6px;
+  padding: 5px;
+  border-radius: 16px;
+  background: var(--c);
+  margin-bottom: 20px;
+}
+.seg button {
+  flex: 1;
+  cursor: pointer;
+  border: 0;
+  background: transparent;
+  padding: 11px;
+  border-radius: 12px;
+  font: inherit;
+  font-weight: 600;
+  color: var(--g);
+  font-size: 14.5px;
+}
+.seg button.on {
+  background: var(--g);
+  color: #fff;
+}
+
+.modal-overlay[data-state="closed"] {
+  animation: fx-fade-out 0.35s both;
+}
+.modal-box[data-state="closed"] {
+  animation: fx-pop-out 0.35s var(--ease) both;
+}
+@keyframes fx-fade-out {
+  to {
+    opacity: 0;
+  }
+}
+@keyframes fx-pop-out {
+  to {
+    opacity: 0;
+    transform: translate(-50%, calc(-50% + 20px)) scale(0.97);
+  }
+}
+
+/* filter chip: the green fill rises from the bottom (design .pill) */
+.pill-fill {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  transition:
+    color 0.4s 0.06s,
+    border-color 0.4s;
+}
+.pill-fill::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: #0b5224;
+  transform: scaleY(0);
+  transform-origin: 50% 100%;
+  transition: transform 0.5s cubic-bezier(0.65, 0, 0.35, 1);
+}
+.pill-fill:hover::after {
+  transform: scaleY(1);
+}
+.pill-fill:hover {
+  color: #f8f5e9;
+  border-color: #0b5224;
+}
+
+/* toast */
+.toast {
+  position: fixed;
+  bottom: 30px;
+  left: 50%;
+  z-index: 96;
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  padding: 14px 22px;
+  border-radius: 18px;
+  background: var(--g);
+  color: #fff;
+  font-weight: 500;
+  box-shadow: 0 20px 40px -20px rgba(0, 0, 0, 0.4);
+  transform: translate(-50%, 120px);
+  visibility: hidden;
+  transition:
+    transform 0.5s var(--ease),
+    visibility 0.5s;
+}
+.toast.is-on {
+  transform: translate(-50%, 0);
+  visibility: visible;
+}
+
+/* modal */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 95;
+  background: rgba(11, 30, 18, 0.45);
+  backdrop-filter: blur(6px);
+  animation: fx-fade 0.35s both;
+}
+.modal-box {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  z-index: 96;
+  width: min(640px, calc(100% - 40px));
+  max-height: 88vh;
+  overflow: auto;
+  padding: 36px;
+  border-radius: 30px;
+  background: #fff;
+  transform: translate(-50%, -50%);
+  animation: fx-pop 0.5s var(--ease) both;
+}
+@keyframes fx-fade {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes fx-pop {
+  from {
+    opacity: 0;
+    transform: translate(-50%, calc(-50% + 20px)) scale(0.97);
+  }
+}
+
+/* plus/close circle used by accordion rows (colour comes from currentColor) */
+.pm {
+  position: relative;
+  flex: none;
+  box-sizing: border-box;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid var(--l);
+  transition:
+    background 0.3s,
+    transform 0.5s var(--ease);
+}
+.pm::before,
+.pm::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 12px;
+  height: 1.8px;
+  margin: -0.9px 0 0 -6px;
+  border-radius: 2px;
+  background: currentColor;
+  transition:
+    transform 0.4s var(--ease),
+    background 0.3s;
+}
+.pm::after {
+  transform: rotate(90deg);
+}
+[data-state="open"] > .pm {
+  transform: rotate(135deg);
+}
+
+/* audience toggle pill */
+.tg-pill {
+  transition: transform 0.55s cubic-bezier(0.65, 0, 0.2, 1);
+}
+
+/* gentle bob for hero floats */
+@keyframes fx-bob {
+  50% {
+    transform: translateY(-14px);
+  }
+}
+/* only the Home cards bob in the design */
+.fx-bob {
+  animation: fx-bob 6s ease-in-out infinite;
+}
+.fx-bob-2 {
+  animation-delay: -2s;
+}
+.fx-bob-3 {
+  animation-delay: -4s;
+}
+
+/* marquee pauses while hovered */
+.fx-marquee:hover .fx-marquee-row {
+  animation-play-state: paused;
+}
+
+/* slow rotating dashed orb behind the dark "What do you need" section */
+@keyframes fx-rot {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.fx-orb {
+  animation: fx-rot 60s linear infinite;
+}
+
+/* "ink rise" hover used by filter pills and rows */
+.ink {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+.ink::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--g);
+  transform: scaleY(0);
+  transform-origin: 50% 100%;
+  transition: transform 0.5s cubic-bezier(0.65, 0, 0.35, 1);
+}
+.ink:hover::after,
+.ink:focus-visible::after {
+  transform: scaleY(1);
+}
+.ink:hover,
+.ink:focus-visible {
+  color: var(--c);
+  border-color: var(--g);
+}
+
+/* case study autoplay bar */
+@keyframes fx-fill {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+/* mobile menu: staggered reveal of the drawer's items */
+#mobile-drawer > * {
+  opacity: 0;
+  transform: translateY(18px);
+  transition:
+    opacity 0.25s,
+    transform 0.25s;
+}
+#mobile-drawer:not([inert]) > * {
+  opacity: 1;
+  transform: none;
+  transition-duration: 0.6s;
+}
+#mobile-drawer:not([inert]) > :nth-child(1) {
+  transition-delay: 0.18s;
+}
+#mobile-drawer:not([inert]) > :nth-child(2) {
+  transition-delay: 0.23s;
+}
+#mobile-drawer:not([inert]) > :nth-child(3) {
+  transition-delay: 0.28s;
+}
+#mobile-drawer:not([inert]) > :nth-child(4) {
+  transition-delay: 0.33s;
+}
+#mobile-drawer:not([inert]) > :nth-child(5) {
+  transition-delay: 0.38s;
+}
+#mobile-drawer:not([inert]) > :nth-child(6) {
+  transition-delay: 0.43s;
+}
+#mobile-drawer:not([inert]) > :nth-child(n + 7) {
+  transition-delay: 0.48s;
+}
+@media (prefers-reduced-motion: reduce) {
+  #mobile-drawer,
+  #mobile-drawer > * {
+    transition-duration: 0.01s !important;
+    transition-delay: 0s !important;
+  }
+}
+
+/* page change curtain */
+.fx-veil {
+  position: fixed;
+  inset: 0;
+  z-index: 97;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--g);
+  pointer-events: none;
+  transform: scaleY(0);
+  transform-origin: 50% 0;
+}
+.fx-veil.is-out {
+  transform: scaleY(1);
+  transform-origin: 50% 100%;
+  transition: transform 0.55s cubic-bezier(0.7, 0, 0.3, 1);
+}
+.fx-veil.is-in {
+  animation: fx-veil-in 0.8s cubic-bezier(0.7, 0, 0.3, 1) both;
+}
+@keyframes fx-veil-in {
+  from {
+    transform: scaleY(1);
+  }
+  to {
+    transform: scaleY(0);
+  }
+}
+
+/* light that follows the pointer over the home hero */
+.fx-glow {
+  position: absolute;
+  top: 30%;
+  left: 70%;
+  width: 520px;
+  height: 520px;
+  border-radius: 50%;
+  pointer-events: none;
+  background: radial-gradient(circle, rgba(237, 172, 38, 0.28), rgba(237, 172, 38, 0) 62%);
+  transform: translate(-50%, -50%);
+  transition:
+    left 0.8s var(--ease),
+    top 0.8s var(--ease);
+}
+
+/* page dims behind an open mega menu */
+.fx-dim {
+  position: fixed;
+  inset: 0;
+  z-index: 58;
+  background: rgba(11, 82, 36, 0.12);
+  backdrop-filter: blur(3px);
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 0.4s,
+    visibility 0.4s;
+}
+.fx-dim.is-on {
+  opacity: 1;
+  visibility: visible;
+}
+@media (max-width: 1060px) {
+  .fx-dim {
+    display: none;
+  }
+}
+
+/* content swapped by tabs and toggles slides up */
+.fx-swap {
+  animation: fadeup 0.6s var(--ease);
+}
+.fx-price {
+  display: inline-block;
+  animation: fx-price 0.45s var(--ease);
+}
+@keyframes fx-price {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+
+/* stage the pipeline has reached */
+[data-stage].is-on {
+  border-color: var(--g);
+  background: var(--g);
+  color: #fff;
+}
+
+/* cards waiting to rise are a touch wider than their column */
+main {
+  overflow-x: clip;
+}
+
+/* hero buttons on Home slide back into place at the design's speed */
+.hero-actions .btn {
+  transition:
+    transform 0.3s,
+    box-shadow 0.3s;
+  will-change: transform;
+}
+
+/* log in button: a gold light passes across it */
+.go-shine::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    110deg,
+    transparent 30%,
+    rgba(237, 172, 38, 0.45) 50%,
+    transparent 70%
+  );
+  transform: translateX(-100%);
+  transition: transform 0.8s;
+}
+.go-shine:hover::before {
+  transform: translateX(100%);
+}
+.go-shine > * {
+  position: relative;
+}
+
+/* the design's green card on a light section */
+.card-dk {
+  background: #0b5224;
+  border-color: transparent;
+}
+.card-dk h3,
+.card-dk h3 ~ p:first-of-type {
+  color: #f8f5e9;
+}
+.card-dk p,
+.card-dk ul li {
+  color: #c9d6c3;
+}
+.card-dk ul li {
+  color: #e4ebdf;
+}
+.card-dk > div:first-of-type,
+.card-dk > div:first-of-type * {
+  color: #edac26;
+}
+.card-dk ul svg {
+  color: #55834c;
+}
+
+/* directory cards: a gold rail grows down the side and the name steps in */
+.card-rail {
+  position: relative;
+  overflow: hidden;
+  transition: border-color 0.35s;
+}
+.card-rail::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 4px;
+  background: #edac26;
+  transform: scaleY(0);
+  transform-origin: 50% 0;
+  transition: transform 0.5s cubic-bezier(0.65, 0, 0.35, 1);
+}
+.card-rail:hover {
+  border-color: #b9c7b2;
+}
+.card-rail:hover::before {
+  transform: scaleY(1);
+}
+.card-rail h3 {
+  transition: transform 0.5s cubic-bezier(0.65, 0, 0.35, 1);
+}
+.card-rail:hover h3 {
+  transform: translateX(6px);
+}
+
+/* loops out of view stop until they are scrolled back to */
+.is-away,
+.is-away * {
+  animation-play-state: paused !important;
+}
